@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Summer Study Plan 2026 • 12 Weeks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .phase-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), 
+                       box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .phase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .course-row {
+            transition: background-color 0.1s ease;
+        }
+        
+        .course-row:hover {
+            background-color: #f8fafc;
+        }
+
+        .progress-bar {
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+        }
+
+        .nav-active {
+            background-color: #6366f1;
+            color: white;
+            border-radius: 9999px;
+        }
+
+        .week-pill {
+            font-size: 0.75rem;
+            padding: 1px 10px;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <!-- Header -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="heading text-3xl font-semibold tracking-tight text-slate-900">AI Summer Study Plan</h1>
+                            <p class="text-slate-500 text-sm">June 1 – August 23, 2026 • 12 weeks</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-4">
+                    <!-- Overall Progress -->
+                    <div class="bg-white border border-slate-200 rounded-3xl px-5 py-2 flex items-center gap-x-4">
+                        <div>
+                            <div class="text-xs font-medium text-slate-500 tracking-wider">OVERALL PROGRESS</div>
+                            <div class="text-2xl font-semibold text-slate-900 tabular-nums">0<span class="text-slate-400">/12</span></div>
+                        </div>
+                        <div class="w-16 h-16 relative">
+                            <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="#e2e8f0" stroke-width="8"/>
+                                <circle cx="32" cy="32" r="28" fill="none" stroke="#6366f1" stroke-width="8" 
+                                        stroke-dasharray="175.93" stroke-dashoffset="175.93"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-sm font-semibold text-indigo-600">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="resetProgress()" 
+                            class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 flex items-center gap-x-2 border border-slate-200 rounded-2xl hover:bg-white transition-colors">
+                        <i class="fa-solid fa-redo text-xs"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-4 gap-4 mb-8">
+            <div class="bg-white border border-slate-200 rounded-3xl p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-slate-500 text-sm">Weeks Completed</div>
+                        <div class="text-4xl font-semibold text-slate-900 tabular-nums mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-calendar-check text-4xl text-emerald-500 opacity-75"></i>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-3xl p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-slate-500 text-sm">Certificates Earned</div>
+                        <div class="text-4xl font-semibold text-slate-900 tabular-nums mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-award text-4xl text-amber-500 opacity-75"></i>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-3xl p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-slate-500 text-sm">Hours Logged</div>
+                        <div class="text-4xl font-semibold text-slate-900 tabular-nums mt-1">0</div>
+                    </div>
+                    <i class="fa-solid fa-clock text-4xl text-violet-500 opacity-75"></i>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-3xl p-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="text-slate-500 text-sm">Current Streak</div>
+                        <div class="text-4xl font-semibold text-slate-900 tabular-nums mt-1">0 <span class="text-lg font-normal text-slate-400">days</span></div>
+                    </div>
+                    <i class="fa-solid fa-fire text-4xl text-orange-500 opacity-75"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 1 -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="px-4 py-1.5 bg-emerald-100 text-emerald-700 text-sm font-semibold rounded-2xl">PHASE 1</div>
+                    <h2 class="heading text-2xl font-semibold text-slate-900">Foundations &amp; Generative AI</h2>
+                </div>
+                <div class="text-sm text-emerald-600 font-medium">June 1 – June 28 • 4 weeks</div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-3xl p-2 shadow-sm">
+                <div class="divide-y divide-slate-100">
+                    <!-- Week 1 -->
+                    <div class="course-row px-5 py-4 flex items-center justify-between rounded-3xl">
+                        <div class="flex items-center gap-x-4 flex-1">
+                            <input type="checkbox" class="w-5 h-5 accent-indigo-600" onchange="updateProgress()">
+                            <div>
+                                <div class="font-medium">Week 1: Google Skills – Integrate Generative AI Into Your Data Workflow</div>
+                                <div class="text-xs text-slate-500 mt-0.5">https://www.cloudskillsboost.google/paths/...</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4 text-sm">
+                            <div class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-medium rounded-2xl">Due Jun 7</div>
+                            <div class="w-24 bg-slate-100 rounded-full h-2">
+                                <div class="progress-bar bg-emerald-500 h-2 rounded-full w-0" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Week 2 -->
+                    <div class="course-row px-5 py-4 flex items-center justify-between rounded-3xl">
+                        <div class="flex items-center gap-x-4 flex-1">
+                            <input type="checkbox" class="w-5 h-5 accent-indigo-600" onchange="updateProgress()">
+                            <div>
+                                <div class="font-medium">Week 2: Microsoft Learn – Get started with Artificial Intelligence</div>
+                                <div class="text-xs text-slate-500 mt-0.5">https://learn.microsoft.com/en-us/training/paths/get-started-with-artificial-intelligence/</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4 text-sm">
+                            <div class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-medium rounded-2xl">Due Jun 14</div>
+                            <div class="w-24 bg-slate-100 rounded-full h-2">
+                                <div class="progress-bar bg-emerald-500 h-2 rounded-full w-0" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="px-4 py-1.5 bg-violet-100 text-violet-700 text-sm font-semibold rounded-2xl">PHASE 2</div>
+                    <h2 class="heading text-2xl font-semibold text-slate-900">Technical Depth</h2>
+                </div>
+                <div class="text-sm text-violet-600 font-medium">June 29 – July 26 • 4 weeks</div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-3xl p-2 shadow-sm">
+                <div class="divide-y divide-slate-100">
+                    <div class="course-row px-5 py-4 flex items-center justify-between rounded-3xl">
+                        <div class="flex items-center gap-x-4 flex-1">
+                            <input type="checkbox" class="w-5 h-5 accent-indigo-600" onchange="updateProgress()">
+                            <div>
+                                <div class="font-medium">NVIDIA DLI – Generative AI / LLM Fundamentals</div>
+                                <div class="text-xs text-slate-500 mt-0.5">https://www.nvidia.com/en-us/training/online/</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4 text-sm">
+                            <div class="px-3 py-1 bg-violet-100 text-violet-700 text-xs font-medium rounded-2xl">Due Jul 6</div>
+                            <div class="w-24 bg-slate-100 rounded-full h-2">
+                                <div class="progress-bar bg-violet-500 h-2 rounded-full w-0" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-x-3">
+                    <div class="px-4 py-1.5 bg-amber-100 text-amber-700 text-sm font-semibold rounded-2xl">PHASE 3</div>
+                    <h2 class="heading text-2xl font-semibold text-slate-900">Projects &amp; Credentials</h2>
+                </div>
+                <div class="text-sm text-amber-600 font-medium">July 27 – August 23 • 4 weeks</div>
+            </div>
+            
+            <div class="bg-white border border-slate-200 rounded-3xl p-2 shadow-sm">
+                <div class="divide-y divide-slate-100">
+                    <div class="course-row px-5 py-4 flex items-center justify-between rounded-3xl">
+                        <div class="flex items-center gap-x-4 flex-1">
+                            <input type="checkbox" class="w-5 h-5 accent-indigo-600" onchange="updateProgress()">
+                            <div>
+                                <div class="font-medium">Build AI Educational Content Pipeline (YouTube-style motion graphics)</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Project inspired by $50k/month headless channels</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4 text-sm">
+                            <div class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded-2xl">Due Aug 10</div>
+                            <div class="w-24 bg-slate-100 rounded-full h-2">
+                                <div class="progress-bar bg-amber-500 h-2 rounded-full w-0" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-row px-5 py-4 flex items-center justify-between rounded-3xl">
+                        <div class="flex items-center gap-x-4 flex-1">
+                            <input type="checkbox" class="w-5 h-5 accent-indigo-600" onchange="updateProgress()">
+                            <div>
+                                <div class="font-medium">Associations-Style Educational Game Prototype</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Tie-in to research agents + learning agents</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4 text-sm">
+                            <div class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-medium rounded-2xl">Due Aug 17</div>
+                            <div class="w-24 bg-slate-100 rounded-full h-2">
+                                <div class="progress-bar bg-amber-500 h-2 rounded-full w-0" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminders & Calendar -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Reminders -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-2 mb-4">
+                    <i class="fa-solid fa-bell text-indigo-600"></i>
+                    <h3 class="font-semibold text-lg">Reminders</h3>
+                </div>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-start gap-x-3">
+                        <div class="mt-1 w-2 h-2 bg-indigo-500 rounded-full flex-shrink-0"></div>
+                        <div>Complete at least 2 courses per week to stay on track</div>
+                    </div>
+                    <div class="flex items-start gap-x-3">
+                        <div class="mt-1 w-2 h-2 bg-indigo-500 rounded-full flex-shrink-0"></div>
+                        <div>Log hours every Friday evening</div>
+                    </div>
+                    <div class="flex items-start gap-x-3">
+                        <div class="mt-1 w-2 h-2 bg-indigo-500 rounded-full flex-shrink-0"></div>
+                        <div>Review progress in this dashboard every Sunday</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Calendar -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-6">
+                <div class="flex items-center gap-x-2 mb-4">
+                    <i class="fa-solid fa-calendar text-indigo-600"></i>
+                    <h3 class="font-semibold text-lg">Key Dates</h3>
+                </div>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between"><span class="text-slate-600">June 1</span> <span class="font-medium">Start Date</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">June 28</span> <span class="font-medium">Phase 1 Complete</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">July 26</span> <span class="font-medium">Phase 2 Complete</span></div>
+                    <div class="flex justify-between"><span class="text-slate-600">August 23</span> <span class="font-medium">Final Review &amp; Certificates</span></div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const total = checkboxes.length;
+            let completed = 0;
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) completed++;
+            });
+            
+            const percent = Math.round((completed / total) * 100);
+            
+            // Update header progress
+            const progressText = document.querySelector('.text-2xl.font-semibold');
+            if (progressText) progressText.innerHTML = `${completed}<span class="text-slate-400">/${total}</span>`;
+            
+            // Update percentage circle text
+            const percentText = document.querySelector('.text-sm.font-semibold.text-indigo-600');
+            if (percentText) percentText.textContent = `${percent}%`;
+            
+            // Update the SVG progress circle (simple approximation)
+            const circle = document.querySelector('circle[stroke="#6366f1"]');
+            if (circle) {
+                const circumference = 175.93;
+                const offset = circumference - (circumference * percent / 100);
+                circle.setAttribute('stroke-dashoffset', offset);
+            }
+            
+            // Update individual progress bars (demo only)
+            const bars = document.querySelectorAll('.progress-bar');
+            bars.forEach((bar, index) => {
+                if (checkboxes[index] && checkboxes[index].checked) {
+                    bar.style.width = '100%';
+                    bar.classList.remove('bg-emerald-500', 'bg-violet-500', 'bg-amber-500');
+                    bar.classList.add('bg-emerald-500');
+                }
+            });
+        }
+        
+        function resetProgress() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+            updateProgress();
+            
+            // Reset progress bars
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                bar.style.width = '0%';
+            });
+        }
+        
+        // Initialize
+        window.onload = function() {
+            // Set initial state
+            const progressText = document.querySelector('.text-2xl.font-semibold');
+            if (progressText) progressText.innerHTML = `0<span class="text-slate-400">/12</span>`;
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "/") {
+                const firstCheckbox = document.querySelector('input[type="checkbox"]');
+                if (firstCheckbox) firstCheckbox.focus();
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
